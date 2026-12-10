@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regional - DNV DO</title>
+<HTA:APPLICATION ID="RegionalDNVDO" APPLICATIONNAME="Regional DNV DO" BORDER="thin" CAPTION="yes" SHOWINTASKBAR="yes" SINGLEINSTANCE="yes" WINDOWSTATE="maximize" SCROLL="yes">
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
+<style>
+body{font-family:Arial;background:#eef2f7;padding:10px;margin:0}
+.c{background:#fff;padding:15px;border-radius:12px;max-width:500px;margin:auto;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+#capa{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#eef2f7}
+.logo{width:220px;height:220px;background:#0b4a8a;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:.2s}
+.logo:active{transform:scale(0.95)}
+.dnv{color:#ff7a00;font-weight:900;font-size:64px;line-height:1}
+.do{color:#7ec8f0;font-weight:900;font-size:48px;line-height:1}
+.icons{margin-top:10px;font-size:20px;letter-spacing:3px}
+select,input,button{width:100%;padding:12px;margin:5px 0;border-radius:6px;border:1px solid #ccc;box-sizing:border-box;font-size:15px}
+button{border:0;font-weight:bold;cursor:pointer}
+.item{border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:6px;background:#f9f9f9}
+.lib{border-left:5px solid #16a34a}
+.pend{border-left:5px solid #f59e0b}
+.hora{font-size:12px;color:#555;display:block;margin-top:3px}
+.faixa{display:flex;gap:6px;align-items:center;margin:4px 0}
+.faixa input{flex:1;margin:0}
+.faixa span{font-weight:bold}
+.histItem{border:1px solid #ddd;border-left:5px solid #0b4a8a;padding:10px;margin:8px 0;border-radius:6px;background:#f0f6ff}
+.seq{font-weight:bold;color:#0b4a8a}
+.calcLinha{display:flex;gap:6px;align-items:center;margin:6px 0 2px}
+.calcLinha label{font-weight:bold;white-space:nowrap}
+.calcLinha input{flex:1;margin:0;background:#e8f5e9;font-weight:bold;color:#166534}
+.buscaBox{border:2px solid #0b4a8a;border-radius:8px;padding:10px;margin:10px 0;background:#eaf2fb}
+@media (min-width:900px){
+  body{padding:20px}
+  .c{max-width:1100px;padding:25px}
+  #todos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #todos .item{margin:0}
+  #historico{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #historico .histItem{margin:0}
+  #lista{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #lista .item{margin:0}
+  .logo{width:260px;height:260px}
+}
+@media (min-width:1400px){
+  .c{max-width:1300px}
+  #todos{grid-template-columns:1fr 1fr 1fr}
+  #historico{grid-template-columns:1fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div id="capa">
+<div class="logo" onclick="entrar()">
+<div class="dnv">DNV</div>
+<div class="do">DO</div>
+<div class="icons">👨‍👩‍👧 👁️ ❤️ 👶 ➕</div>
+</div>
+<p style="color:#555;margin-top:15px;font-weight:bold">Clique na figura para entrar</p>
+<p style="color:#777;margin-top:8px;font-size:12px;text-align:center">Versão 2.0 - By: Lindinalvo</p>
+</div>
+
+<div id="l" class="c" style="display:none">
+<div style="width:80px;height:80px;background:#0b4a8a;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 10px"><span style="color:#ff7a00;font-weight:900;font-size:24px">DNV</span><span style="color:#7ec8f0;font-weight:900;font-size:18px">DO</span></div>
+<p style="text-align:center;color:green;font-size:11px">ONLINE - Permanente</p>
+<select id="u"><option value="">Selecione</option><option value="REGIONAL">REGIONAL</option><option value="AGUAS_LINDAS">Aguas Lindas</option><option value="CIDADE_OCIDENTAL">Cidade Ocidental</option><option value="CRISTALINA">Cristalina</option><option value="NOVO_GAMA">Novo Gama</option><option value="SAD">SAD</option><option value="LUZIANIA">Luziania</option><option value="VALPARAISO">Valparaiso</option><option value="HEAL">HEAL</option><option value="HRL">HRL</option><option value="SVO">SVO</option></select>
+<input id="s" type="password" placeholder="Senha">
+<button onclick="login()" style="background:#16a34a;color:#fff">ENTRAR</button>
+<button onclick="testarSom()" style="background:#2563eb;color:#fff">TESTAR SOM - 1 BIP</button>
+<p id="msg" style="color:red;text-align:center;font-weight:bold"></p>
+<p style="color:#999;font-size:11px;text-align:center;margin-top:10px">Versão 2.0 - By: Lindinalvo</p>
+</div>
+
+<div id="ok" class="c" style="display:none">
+<h3 id="nome" style="text-align:center"></h3>
+<div id="master" style="display:none"><p style="background:#fef3c7;padding:10px;text-align:center">NOVO GAMA DNV: <b id="st"></b> <button onclick="tog()" style="width:auto;padding:5px 10px;background:#f97316;color:#fff">Trocar</button></p><div class="buscaBox"><h4 style="margin:4px 0">Procurar um número</h4><input id="buscaNumero" type="text" inputmode="numeric" placeholder="Digite um número da sequência" onkeydown="if(event.key=='Enter')procurarNumero()"><button onclick="procurarNumero()" style="background:#0b4a8a;color:#fff">PROCURAR</button><div id="resultadoNumero"></div></div><button onclick="limpar()" style="background:#dc2626;color:#fff">LIMPAR TODOS</button><div id="todos"></div><h4 style="margin-top:20px">Histórico de Sequências</h4><input id="buscaHist" type="text" placeholder="Buscar um número ou município..." oninput="histLimite=20;renderHist()"><div id="historico"></div></div>
+<div id="unid" style="display:none"><label>Tipo:</label><select id="tp"></select><label>Qtd:</label><input id="qt" type="number" placeholder="Ex: 30"><button onclick="pedir()" style="background:#2563eb;color:#fff;font-size:18px;padding:16px">SOLICITAR</button><p id="ret" style="font-weight:bold;color:blue;text-align:center"></p><h4>Meus pedidos:</h4><div id="lista"></div></div>
+<button onclick="location.reload()" style="background:#666;color:#fff;margin-top:15px">Sair</button>
+<p style="color:#999;font-size:11px;text-align:center;margin-top:10px">Versão 2.0 - By: Lindinalvo</p>
+</div>
+
+<script>
+var audioCtx=null;
+var tocando=false;
+var ultimoBip=0;
+var histLimite=20;
+
+function ativarSom(){
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+  }catch(e){}
+}
+
+function tocarUmBip(){
+  var agoraMs=new Date().getTime();
+  if(tocando) return;
+  if(agoraMs-ultimoBip < 3000) return;
+  ultimoBip=agoraMs;
+  tocando=true;
+  ativarSom();
+  try{
+    var t=audioCtx.currentTime;
+    var o=audioCtx.createOscillator();
+    var g=audioCtx.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(880,t);
+    g.gain.setValueAtTime(0.001,t);
+    g.gain.exponentialRampToValueAtTime(0.3,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.20);
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    o.start(t);
+    o.stop(t+0.22);
+    o.onended=function(){ tocando=false; try{o.disconnect(); g.disconnect();}catch(e){} };
+  }catch(e){ tocando=false; }
+  try{ if(navigator.vibrate) navigator.vibrate(200); }catch(e){}
+  setTimeout(function(){ tocando=false; },500);
+}
+
+function testarSom(){ tocarUmBip(); }
+function entrar(){ ativarSom(); document.getElementById('capa').style.display='none'; document.getElementById('l').style.display='block'; }
+
+var firebaseConfig={apiKey:"AIzaSyC48OI6Rf8CTmYUM8paEoZ3vUnipSvx7Q4",authDomain:"gestor-regional-sul.firebaseapp.com",databaseURL:"https://gestor-regional-sul-default-rtdb.firebaseio.com",projectId:"gestor-regional-sul",storageBucket:"gestor-regional-sul.firebasestorage.app",messagingSenderId:"590455037718",appId:"1:590455037718:web:9efbf23dee930b06de3a37"};
+firebase.initializeApp(firebaseConfig);
+var dbRef=firebase.database().ref('fluxo_v2');
+var db={bloq:true,peds:[],hist:[]};
+var SENHAS={REGIONAL:"Ars2026",AGUAS_LINDAS:"AL202601",CIDADE_OCIDENTAL:"CO202602",CRISTALINA:"CR202605",NOVO_GAMA:"NG202604",SAD:"SA202605",LUZIANIA:"LZ202606",VALPARAISO:"VL202607",HEAL:"HA202608",HRL:"HL202609",SVO:"SV202610"};
+
+var carregou=false;
+var idsVistos={};
+var liberadosVistos={};
+
+function agora(){ var d=new Date(); return d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR'); }
+function idPedido(x,i){ return x.id ? String(x.id) : (x.u+'_'+x.t+'_'+x.q+'_'+(x.data||i)); }
+
+function formatarNumero(tipo,valor){
+  var n=String(valor||'').replace(/\D/g,'');
+  if(tipo=='DO'){
+    var p=n.slice(0,9);
+    return p.length<=8?p:p.slice(0,8)+'-'+p.slice(8);
+  }
+  var p2=n.slice(0,11);
+  if(p2.length<=2) return p2;
+  if(p2.length<=10) return p2.slice(0,2)+'-'+p2.slice(2);
+  return p2.slice(0,2)+'-'+p2.slice(2,10)+'-'+p2.slice(10);
+}
+
+function numeroCompleto(tipo,valor){
+  return tipo=='DO'?/^\d{8}-\d$/.test(valor||''):/^\d{2}-\d{8}-\d$/.test(valor||'');
+}
+
+function baseDigitos(tipo){ return tipo=='DO'?8:10; }
+
+function dvCalculado(base){
+  var soma=0;
+  var peso=2;
+  for(var i=base.length-1;i>=0;i--){
+    soma+=parseInt(base.charAt(i),10)*peso;
+    peso++;
+    if(peso>9) peso=2;
+  }
+  var dv=11-(soma%11);
+  return dv>=10?0:dv;
+}
+
+function dvCorreto(tipo,valor){
+  var n=String(valor||'').replace(/\D/g,'');
+  var baseLen=baseDigitos(tipo);
+  if(n.length!=baseLen+1) return null;
+  return dvCalculado(n.slice(0,baseLen));
+}
+
+function dvValido(tipo,valor){
+  var n=String(valor||'').replace(/\D/g,'');
+  var correto=dvCorreto(tipo,valor);
+  if(correto===null) return false;
+  return parseInt(n.charAt(n.length-1),10)==correto;
+}
+
+function corrigirUltimo(tipo,valor){
+  var n=String(valor||'').replace(/\D/g,'');
+  var baseLen=baseDigitos(tipo);
+  if(n.length<baseLen) return valor;
+  var base=n.slice(0,baseLen);
+  return formatarNumero(tipo,base+dvCalculado(base));
+}
+
+function marcarDV(el,tipo){
+  if(!el) return;
+  if(numeroCompleto(tipo,el.value) && !dvValido(tipo,el.value)){
+    el.style.borderColor='#dc2626';
+    el.style.background='#fef2f2';
+  } else {
+    el.style.borderColor='';
+    el.style.background='';
+  }
+}
+
+function serialNumero(tipo,valor){
+  if(!numeroCompleto(tipo,valor)) return null;
+  var n=String(valor).replace(/\D/g,'');
+  return tipo=='DO'?parseInt(n.slice(0,8),10):parseInt(n.slice(2,10),10);
+}
+
+function qtdFaixa(tipo,de,ate){
+  var a=serialNumero(tipo,de);
+  var b=serialNumero(tipo,ate);
+  if(a===null||b===null) return 0;
+  if(b<a) return 0;
+  return b-a+1;
+}
+
+function qtdTotal(tipo,de,ate,de2,ate2){
+  return qtdFaixa(tipo,de,ate)+qtdFaixa(tipo,de2,ate2);
+}
+
+function atualizarCalculo(i,tipo){
+  var de=document.getElementById('nde_'+i);
+  var ate=document.getElementById('nate_'+i);
+  var de2=document.getElementById('nde2_'+i);
+  var ate2=document.getElementById('nate2_'+i);
+  var calc=document.getElementById('calc_'+i);
+  var lib=document.getElementById('lib_'+i);
+  if(!calc) return;
+  var total=qtdTotal(tipo,de.value,ate.value,de2.value,ate2.value);
+  calc.value=total>0?total:'';
+  if(total>0 && lib) lib.value=total;
+}
+
+function digitarNumero(i,tipo,campo){
+  var de=document.getElementById('nde_'+i);
+  var ate=document.getElementById('nate_'+i);
+  var de2=document.getElementById('nde2_'+i);
+  var ate2=document.getElementById('nate2_'+i);
+  var atual=campo=='de'?de:(campo=='ate'?ate:(campo=='de2'?de2:ate2));
+  atual.value=formatarNumero(tipo,atual.value);
+  var digitos=atual.value.replace(/\D/g,'');
+  if(digitos.length==baseDigitos(tipo)){
+    atual.value=corrigirUltimo(tipo,atual.value);
+  }
+  ate.disabled=!numeroCompleto(tipo,de.value);
+  if(ate.disabled){ ate.value=''; de2.value=''; ate2.value=''; }
+  de2.disabled=!numeroCompleto(tipo,ate.value);
+  if(de2.disabled){ de2.value=''; ate2.value=''; }
+  ate2.disabled=!numeroCompleto(tipo,de2.value);
+  if(ate2.disabled){ ate2.value=''; }
+  marcarDV(de,tipo);
+  marcarDV(ate,tipo);
+  marcarDV(de2,tipo);
+  marcarDV(ate2,tipo);
+  atualizarCalculo(i,tipo);
+}
+
+function serialBusca(digitos){
+  if(!digitos) return null;
+  if(digitos.length==11) return parseInt(digitos.slice(2,10),10);
+  if(digitos.length==9) return parseInt(digitos.slice(0,8),10);
+  if(digitos.length>=8) return parseInt(digitos.slice(-8),10);
+  return parseInt(digitos,10);
+}
+
+function numeroNaSequencia(x,digitos){
+  var alvo=serialBusca(digitos);
+  if(alvo===null||isNaN(alvo)) return false;
+  var a1=serialNumero(x.t,x.numeroDe||'');
+  var b1=serialNumero(x.t,x.numeroAte||'');
+  if(a1!==null&&b1!==null&&alvo>=a1&&alvo<=b1) return true;
+  var a2=serialNumero(x.t,x.numeroDe2||'');
+  var b2=serialNumero(x.t,x.numeroAte2||'');
+  if(a2!==null&&b2!==null&&alvo>=a2&&alvo<=b2) return true;
+  return false;
+}
+
+function listaSequencias(){
+  var lista=[];
+  var vistos={};
+  var peds=db.peds||[];
+  for(var p=0;p<peds.length;p++){
+    if(peds[p].numeroDe){ lista.push({x:peds[p],origem:'pedido',idx:p}); vistos[idPedido(peds[p],p)]=true; }
+  }
+  var hist=db.hist||[];
+  for(var q=0;q<hist.length;q++){
+    if(!vistos[idPedido(hist[q],q)]) lista.push({x:hist[q],origem:'hist',idx:q});
+  }
+  return lista;
+}
+
+function procurarNumero(){
+  var campo=document.getElementById('buscaNumero');
+  var res=document.getElementById('resultadoNumero');
+  var digitos=campo.value.replace(/\D/g,'');
+  if(!digitos){ res.innerHTML='<p style="color:red;font-weight:bold">Digite um número.</p>'; return; }
+  var lista=listaSequencias();
+  var h="";
+  for(var i=0;i<lista.length;i++){
+    var x=lista[i].x;
+    var numeros=((x.numeroDe||'')+(x.numeroAte||'')+(x.numeroDe2||'')+(x.numeroAte2||'')).replace(/\D/g,'');
+    if(!numeroNaSequencia(x,digitos) && numeros.indexOf(digitos)==-1) continue;
+    h+='<div class="histItem"><b>Cadastrado para: '+x.u+' - '+x.t+'</b><br><span class="seq">'+(x.numeroDe||'')+' à '+(x.numeroAte||'')+'</span>'+(x.numeroDe2?'<br><span class="seq">'+x.numeroDe2+' à '+(x.numeroAte2||'')+'</span>':'')+'<br>Liberado: '+(x.q_lib!=null?x.q_lib:x.q)+' '+x.t+'<span class="hora">Solicitado em: '+(x.data||'data não registrada')+'</span>'+(x.data_lib?'<span class="hora">Liberado em: '+x.data_lib+'</span>':'')+'</div>';
+  }
+  res.innerHTML=h||'<p style="color:red;font-weight:bold">Número não encontrado em nenhuma sequência.</p>';
+}
+
+dbRef.on('value',function(snap){
+  var v=snap.val();
+  if(v){ db=v; if(!db.peds) db.peds=[]; if(!db.hist) db.hist=[]; }
+  if(window.u){
+    if(window.u=="REGIONAL"){
+      var temNovo=false;
+      for(var i=0;i<db.peds.length;i++){
+        var id=idPedido(db.peds[i],i);
+        if(carregou && !idsVistos[id]) temNovo=true;
+        idsVistos[id]=true;
+      }
+      renderM();
+      if(temNovo) tocarUmBip();
+    } else {
+      var temLiberado=false;
+      for(var j=0;j<db.peds.length;j++){
+        var x=db.peds[j];
+        if(x.u!=window.u) continue;
+        var id2=idPedido(x,j);
+        if(carregou && x.q_lib!=null && !liberadosVistos[id2]) temLiberado=true;
+        if(x.q_lib!=null) liberadosVistos[id2]=true;
+      }
+      renderU();
+      if(temLiberado) tocarUmBip();
+    }
+  } else {
+    for(var k=0;k<db.peds.length;k++){ idsVistos[idPedido(db.peds[k],k)]=true; if(db.peds[k].q_lib!=null) liberadosVistos[idPedido(db.peds[k],k)]=true; }
+  }
+  carregou=true;
+});
+
+function salvar(){ dbRef.set(db); }
+function login(){
+  ativarSom();
+  var u=document.getElementById('u').value;
+  var s=document.getElementById('s').value.trim();
+  if(!u){msg.innerHTML="Selecione";return;}
+  if(SENHAS[u]!==s){msg.innerHTML="Senha incorreta!";return;}
+  window.u=u; l.style.display='none'; ok.style.display='block'; nome.innerHTML=u+" - ONLINE";
+  idsVistos={}; liberadosVistos={};
+  for(var i=0;i<db.peds.length;i++){ var id=idPedido(db.peds[i],i); idsVistos[id]=true; if(db.peds[i].q_lib!=null) liberadosVistos[id]=true; }
+  carregou=true;
+  if(u=="REGIONAL"){ master.style.display='block'; renderM(); }
+  else{
+    unid.style.display='block';
+    var soDO=(u=="SVO");
+    tp.innerHTML=soDO?'<option value="DO">DO</option>':'<option value="DO">DO</option><option value="DNV">DNV</option>';
+    renderU();
+  }
+}
+function renderU(){
+  var f=db.peds.filter(x=>x.u==window.u); var h="";
+  for(var i=0;i<f.length;i++){ var x=f[i]; var st=x.q_lib!=null?'<span style="color:green"><b>LIBERADO: '+x.q_lib+' '+x.t+'</b></span>':'<span style="color:orange">Aguardando Regional</span>'; h+='<div class="item '+(x.q_lib!=null?'lib':'pend')+'">'+x.u+' SOLICITOU '+x.q+' '+x.t+'<br>'+st+'<span class="hora">Solicitado em: '+(x.data||'data não registrada')+'</span>'+(x.data_lib?'<span class="hora">Liberado em: '+x.data_lib+'</span>':'')+'</div>'; }
+  lista.innerHTML=h||"Nenhum";
+}
+function renderM(){
+  st.innerHTML=db.bloq?"BLOQUEADO":"LIBERADO"; var h="";
+  for(var i=0;i<db.peds.length;i++){
+    var x=db.peds[i];
+    var formato=x.t=='DO'?'00000000-0':'00-00000000-0';
+    var deOk=numeroCompleto(x.t,x.numeroDe||'');
+    var ateOk=numeroCompleto(x.t,x.numeroAte||'');
+    var de2Ok=numeroCompleto(x.t,x.numeroDe2||'');
+    var totalCalc=qtdTotal(x.t,x.numeroDe||'',x.numeroAte||'',x.numeroDe2||'',x.numeroAte2||'');
+    h+='<div class="item '+(x.q_lib!=null?'lib':'pend')+'"><b>'+x.u+' SOLICITOU '+x.q+' '+x.t+'</b>'
+      +'<div class="calcLinha"><label>Qtd calculada:</label><input id="calc_'+i+'" type="text" readonly placeholder="0" value="'+(totalCalc>0?totalCalc:'')+'"></div>'
+      +'<div class="faixa"><input id="nde_'+i+'" type="text" inputmode="numeric" placeholder="'+formato+'" value="'+(x.numeroDe||'')+'" oninput="digitarNumero('+i+',\''+x.t+'\',\'de\')"><span>à</span><input id="nate_'+i+'" type="text" inputmode="numeric" placeholder="'+formato+'" value="'+(x.numeroAte||'')+'" oninput="digitarNumero('+i+',\''+x.t+'\',\'ate\')"'+(deOk?'':' disabled')+'></div>'
+      +'<div class="faixa"><input id="nde2_'+i+'" type="text" inputmode="numeric" placeholder="'+formato+'" value="'+(x.numeroDe2||'')+'" oninput="digitarNumero('+i+',\''+x.t+'\',\'de2\')"'+(ateOk?'':' disabled')+'><span>à</span><input id="nate2_'+i+'" type="text" inputmode="numeric" placeholder="'+formato+'" value="'+(x.numeroAte2||'')+'" oninput="digitarNumero('+i+',\''+x.t+'\',\'ate2\')"'+(de2Ok?'':' disabled')+'></div>'
+      +(x.q_lib!=null?'Liberado: '+x.q_lib:'Ainda não')+'<span class="hora">Solicitado em: '+(x.data||'data não registrada')+'</span>'+(x.data_lib?'<span class="hora">Liberado em: '+x.data_lib+'</span>':'')+'<input id="lib_'+i+'" type="number" value="'+(x.q_lib!=null?x.q_lib:(totalCalc>0?totalCalc:x.q))+'" style="width:100%"><button onclick="liberar('+i+')" style="width:49%;background:#16a34a;color:#fff">LIBERAR</button> <button onclick="apagarPedido('+i+')" style="width:49%;background:#dc2626;color:#fff">APAGAR ESTE</button></div>';
+  }
+  todos.innerHTML=h||"Nenhuma";
+  renderHist();
+}
+function renderHist(){
+  var el=document.getElementById('historico');
+  if(!el) return;
+  var b=document.getElementById('buscaHist');
+  var termo=b?b.value.replace(/\D/g,''):'';
+  var termoTxt=b?b.value.toUpperCase():'';
+  var lista=listaSequencias();
+  var filtrada=[];
+  for(var i=0;i<lista.length;i++){
+    var x=lista[i].x;
+    if(termo){
+      var numeros=((x.numeroDe||'')+(x.numeroAte||'')+(x.numeroDe2||'')+(x.numeroAte2||'')).replace(/\D/g,'');
+      if(!numeroNaSequencia(x,termo) && numeros.indexOf(termo)==-1) continue;
+    } else if(termoTxt){
+      var destino=(x.u||'').toUpperCase();
+      if(destino.indexOf(termoTxt)==-1 && (x.t||'').indexOf(termoTxt)==-1) continue;
+    }
+    filtrada.push(lista[i]);
+  }
+  var h="";
+  var mostrar=Math.min(histLimite,filtrada.length);
+  for(var j=0;j<mostrar;j++){
+    var item=filtrada[j];
+    var y=item.x;
+    var btn=item.origem=='hist'?'<button onclick="apagarHist('+item.idx+')" style="width:auto;padding:6px 12px;background:#dc2626;color:#fff;margin-top:6px">APAGAR</button>':'';
+    h+='<div class="histItem"><b>Cadastrado para: '+y.u+' - '+y.t+'</b><br><span class="seq">'+(y.numeroDe||'')+' à '+(y.numeroAte||'')+'</span>'+(y.numeroDe2?'<br><span class="seq">'+y.numeroDe2+' à '+(y.numeroAte2||'')+'</span>':'')+'<br>Liberado: '+(y.q_lib!=null?y.q_lib:y.q)+' '+y.t+'<span class="hora">Solicitado em: '+(y.data||'data não registrada')+'</span>'+(y.data_lib?'<span class="hora">Liberado em: '+y.data_lib+'</span>':'')+btn+'</div>';
+  }
+  if(filtrada.length>mostrar){
+    h+='<p style="text-align:center;color:#555">Mostrando '+mostrar+' de '+filtrada.length+'</p><button onclick="histLimite+=20;renderHist()" style="background:#0b4a8a;color:#fff">VER MAIS</button>';
+  }
+  el.innerHTML=h||"Nenhuma sequência encontrada.";
+}
+function tog(){ db.bloq=!db.bloq; salvar(); }
+function pedir(){
+  ativarSom();
+  var t=tp.value; var q=qt.value;
+  if(!q){alert("Qtd");return;}
+  if(window.u=="NOVO_GAMA"&&t=="DNV"&&db.bloq){ret.innerHTML="BLOQUEADO: Só DO";return;}
+  var novo={id:new Date().getTime(),u:window.u,t:t,q:q,q_lib:null,data:agora()};
+  idsVistos[String(novo.id)]=true;
+  db.peds.unshift(novo);
+  salvar(); ret.innerHTML="SOLICITADO "+q+" "+t; qt.value=""; renderU();
+}
+function conferirDV(tipo,el,nomeCampo){
+  if(!numeroCompleto(tipo,el.value)) return true;
+  if(dvValido(tipo,el.value)) return true;
+  var correto=dvCorreto(tipo,el.value);
+  var corrigido=corrigirUltimo(tipo,el.value);
+  if(confirm("O último número do campo "+nomeCampo+" está errado.\n\nDigitado: "+el.value+"\nCorreto: "+corrigido+"\n\nOK: corrigir somente o último número e continuar.\nCancelar: voltar para conferir.")){
+    el.value=corrigido;
+    marcarDV(el,tipo);
+    return true;
+  }
+  el.focus();
+  return false;
+}
+function liberar(i){
+  var x=db.peds[i];
+  var de=document.getElementById('nde_'+i);
+  var ate=document.getElementById('nate_'+i);
+  var de2=document.getElementById('nde2_'+i);
+  var ate2=document.getElementById('nate2_'+i);
+  de.value=formatarNumero(x.t,de.value);
+  ate.value=formatarNumero(x.t,ate.value);
+  de2.value=formatarNumero(x.t,de2.value);
+  ate2.value=formatarNumero(x.t,ate2.value);
+  if(!numeroCompleto(x.t,de.value)){ alert("Preencha o primeiro número completo."); de.focus(); return; }
+  if(!numeroCompleto(x.t,ate.value)){ alert("Preencha o número à completo."); ate.focus(); return; }
+  if(de2.value && !numeroCompleto(x.t,de2.value)){ alert("Complete o primeiro número da linha extra ou deixe a linha extra vazia."); de2.focus(); return; }
+  if(de2.value && !numeroCompleto(x.t,ate2.value)){ alert("Complete o número à da linha extra."); ate2.focus(); return; }
+  if(!conferirDV(x.t,de,"primeiro número")) return;
+  if(!conferirDV(x.t,ate,"número à")) return;
+  if(de2.value && !conferirDV(x.t,de2,"primeiro número da linha extra")) return;
+  if(de2.value && !conferirDV(x.t,ate2,"número à da linha extra")) return;
+  var q=document.getElementById('lib_'+i).value;
+  db.peds[i].numeroDe=de.value;
+  db.peds[i].numeroAte=ate.value;
+  db.peds[i].numeroDe2=de2.value;
+  db.peds[i].numeroAte2=ate2.value;
+  db.peds[i].q_lib=q;
+  db.peds[i].data_lib=agora();
+  salvar();
+}
+function apagarPedido(i){
+  var x=db.peds[i];
+  var seq=x.numeroDe?("\nSequência: "+x.numeroDe+" à "+x.numeroAte):"";
+  if(!confirm("Apagar este pedido?\n\n"+x.u+" - "+x.q+" "+x.t+seq+"\n\nEle sai da tela e do banco.")) return;
+  if(!confirm("Tem certeza mesmo? Esta ação não tem volta.")) return;
+  db.peds.splice(i,1);
+  salvar();
+  renderM();
+}
+function apagarHist(i){
+  var x=db.hist[i];
+  if(!confirm("Apagar esta sequência do histórico?\n\n"+x.u+" - "+x.t+"\n"+(x.numeroDe||'')+" à "+(x.numeroAte||'')+"\n\nEla sai do banco.")) return;
+  if(!confirm("Tem certeza mesmo? Esta ação não tem volta.")) return;
+  db.hist.splice(i,1);
+  salvar();
+  renderHist();
+}
+function limpar(){
+  if(!confirm("Apagar TODOS os pedidos da tela? As sequências liberadas ficam guardadas no histórico.")) return;
+  if(!db.hist) db.hist=[];
+  var guardar=[];
+  for(var i=0;i<db.peds.length;i++){
+    var x=db.peds[i];
+    if(x.numeroDe) guardar.push(x);
+  }
+  db.hist=guardar.concat(db.hist);
+  db.peds=[];
+  idsVistos={};
+  liberadosVistos={};
+  salvar();
+  renderM();
+}
+</script>
+</body>
+</html>

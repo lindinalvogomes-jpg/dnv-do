@@ -366,11 +366,11 @@ function renderM(){
     var ateOk=numeroCompleto(x.t,x.numeroAte||'');
     var de2Ok=numeroCompleto(x.t,x.numeroDe2||'');
     var totalCalc=qtdTotal(x.t,x.numeroDe||'',x.numeroAte||'',x.numeroDe2||'',x.numeroAte2||'');
-    h+='<div class="item '+(x.q_lib!=null?'lib':'pend')+'"><b>'+x.u+' SOLICITOU '+x.q+' '+x.t+'</b>'
+    h+='<div class="item '+(x.q_lib!=null?'lib':'pend')+'"><b>'+x.u+' SOLICITOU '+x.q+' '+x.t+'</b> <select onchange="trocarTipo('+i+',this.value)"><option value="DO"'+(x.t=='DO'?' selected':'')+'>DO</option><option value="DNV"'+(x.t=='DNV'?' selected':'')+'>DNV</option></select>'
       +'<div class="calcLinha"><label>Qtd calculada:</label><input id="calc_'+i+'" type="text" readonly placeholder="0" value="'+(totalCalc>0?totalCalc:'')+'"></div>'
       +'<div class="faixa"><input id="nde_'+i+'" type="text" inputmode="numeric" placeholder="'+formato+'" value="'+(x.numeroDe||'')+'" oninput="digitarNumero('+i+',\''+x.t+'\',\'de\')"><span>à</span><input id="nate_'+i+'" type="text" inputmode="numeric" placeholder="'+formato+'" value="'+(x.numeroAte||'')+'" oninput="digitarNumero('+i+',\''+x.t+'\',\'ate\')"'+(deOk?'':' disabled')+'></div>'
       +'<div class="faixa"><input id="nde2_'+i+'" type="text" inputmode="numeric" placeholder="'+formato+'" value="'+(x.numeroDe2||'')+'" oninput="digitarNumero('+i+',\''+x.t+'\',\'de2\')"'+(ateOk?'':' disabled')+'><span>à</span><input id="nate2_'+i+'" type="text" inputmode="numeric" placeholder="'+formato+'" value="'+(x.numeroAte2||'')+'" oninput="digitarNumero('+i+',\''+x.t+'\',\'ate2\')"'+(de2Ok?'':' disabled')+'></div>'
-      +(x.q_lib!=null?'Liberado: '+x.q_lib:'Ainda não')+'<span class="hora">Solicitado em: '+(x.data||'data não registrada')+'</span>'+(x.data_lib?'<span class="hora">Liberado em: '+x.data_lib+'</span>':'')+'<input id="lib_'+i+'" type="number" value="'+(x.q_lib!=null?x.q_lib:(totalCalc>0?totalCalc:x.q))+'" style="width:100%"><button onclick="liberar('+i+')" style="width:49%;background:#16a34a;color:#fff">LIBERAR</button> <button onclick="apagarPedido('+i+')" style="width:49%;background:#dc2626;color:#fff">APAGAR ESTE</button></div>';
+      +(x.q_lib!=null?'Liberado: '+x.q_lib:'Ainda não')+'<span class="hora">Solicitado em: '+(x.data||'data não registrada')+'</span>'+(x.data_lib?'<span class="hora">Liberado em: '+x.data_lib+'</span>':'')+'<input id="lib_'+i+'" type="number" value="'+(x.q_lib!=null?x.q_lib:(totalCalc>0?totalCalc:x.q))+'" style="width:100%"><button onclick="liberar('+i+')" style="width:49%;background:#16a34a;color:#fff">LIBERAR</button> <button onclick="apagarPedido('+i+')" style="width:49%;background:#dc2626;color:#fff"></button></div>';
   }
   todos.innerHTML=h||"Nenhuma";
   renderHist();
@@ -461,7 +461,7 @@ function liberar(i){
 function apagarPedido(i){
   var x=db.peds[i];
   var seq=x.numeroDe?("\nSequência: "+x.numeroDe+" à "+x.numeroAte):"";
-  if(!confirm("Apagar este pedido?\n\n"+x.u+" - "+x.q+" "+x.t+seq+"\n\nEle sai da tela e do banco.")) return;
+  if(!confirm("db.peds.splice(i,1); pedido?\n\n"+x.u+" - "+x.q+" "+x.t+seq+"\n\nEle sai da tela e do banco.")) return;
   if(!confirm("Tem certeza mesmo? Esta ação não tem volta.")) return;
   db.peds.splice(i,1);
   salvar();

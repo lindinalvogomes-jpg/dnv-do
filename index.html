@@ -19,7 +19,7 @@ body{font-family:Arial;background:#eef2f7;padding:10px;margin:0}
 select,input,button{width:100%;padding:12px;margin:5px 0;border-radius:6px;border:1px solid #ccc;box-sizing:border-box;font-size:15px}
 button{border:0;font-weight:bold;cursor:pointer}
 .item{border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:6px;background:#f9f9f9}
-.lib{border-left:5px solid #16a34a}
+.lib{border-left:8px solid #16a34a;background:#dcfce7!important}
 .pend{border-left:5px solid #f59e0b}
 .hora{font-size:12px;color:#555;display:block;margin-top:3px}
 .faixa{display:flex;gap:6px;align-items:center;margin:4px 0}
@@ -68,7 +68,7 @@ button{border:0;font-weight:bold;cursor:pointer}
 <div class="icons">👨‍👩‍👧 👁️ ❤️ 👶 ➕</div>
 </div>
 <p style="color:#555;margin-top:15px;font-weight:bold">Clique na figura para entrar</p>
-<p style="color:#777;margin-top:8px;font-size:12px;text-align:center">V 2.5.1 - By: Lindinalvo</p>
+<p style="color:#777;margin-top:8px;font-size:12px;text-align:center">V 2.5.2 - By: Lindinalvo</p>
 </div>
 <div id="l" class="c" style="display:none">
 <div style="width:80px;height:80px;background:#0b4a8a;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 10px"><span style="color:#ff7a00;font-weight:900;font-size:24px">DNV</span><span style="color:#7ec8f0;font-weight:900;font-size:18px">DO</span></div>
@@ -78,14 +78,14 @@ button{border:0;font-weight:bold;cursor:pointer}
 <button onclick="login()" style="background:#16a34a;color:#fff">ENTRAR</button>
 <button onclick="testarSom()" style="background:#2563eb;color:#fff">TESTAR SOM - 1 BIP</button>
 <p id="msg" style="color:red;text-align:center;font-weight:bold"></p>
-<p style="color:#999;font-size:11px;text-align:center;margin-top:10px">V 2.5.1 - By: Lindinalvo</p>
+<p style="color:#999;font-size:11px;text-align:center;margin-top:10px">V 2.5.2 - By: Lindinalvo</p>
 </div>
 <div id="ok" class="c" style="display:none">
 <h3 id="nome" style="text-align:center"></h3>
-<div id="master" style="display:none"><p style="background:#fef3c7;padding:10px;text-align:center">NOVO GAMA DNV: <b id="st"></b> <button onclick="tog()" style="width:auto;padding:5px 10px;background:#f97316;color:#fff">Trocar</button></p><div class="buscaBox"><h4 style="margin:4px 0">Procurar um número</h4><input id="buscaNumero" type="text" inputmode="numeric" placeholder="Digite um número da sequência" oninput="digitarBusca(event)" onkeydown="if(event.key=='Enter')procurarNumero()"><button onclick="procurarNumero()" style="background:#0b4a8a;color:#fff">PROCURAR</button><div id="resultadoNumero"></div></div><button onclick="limpar()" style="background:#f59e0b;color:#fff">LIMPAR TODOS OS CAMPOS</button><button onclick="apagarDoBanco()" style="background:#7f1d1d;color:#fff">BANCO</button><div id="bancoBox" class="bancoBox" style="display:none"><h4 style="margin:4px 0">Banco de Sequências</h4><input id="buscaBanco" type="text" placeholder="Buscar número ou município..." oninput="renderBanco()"><div id="listaBanco"></div><button onclick="fecharBanco()" style="background:#666;color:#fff">FECHAR BANCO</button></div><div id="todos"></div><h4 style="margin-top:20px">Histórico de Sequências</h4><input id="buscaHist" type="text" placeholder="Buscar um número ou município..." oninput="histLimite=20;renderHist()"><div id="historico"></div></div>
+<div id="master" style="display:none"><p style="background:#fef3c7;padding:10px;text-align:center">NOVO GAMA DNV: <b id="st"></b> <button onclick="tog()" style="width:auto;padding:5px 10px;background:#f97316;color:#fff">Trocar</button></p><div class="buscaBox"><h4 style="margin:4px 0">Procurar um número</h4><input id="buscaNumero" type="text" inputmode="numeric" placeholder="Digite um número da sequência" oninput="digitarBusca(event)" onkeydown="if(event.key=='Enter')procurarNumero()"><button onclick="procurarNumero()" style="background:#0b4a8a;color:#fff">PROCURAR</button><div id="resultadoNumero"></div></div><button onclick="limpar()" style="background:#f59e0b;color:#fff">LIMPAR TODOS OS CAMPOS</button><button onclick="apagarDoBanco()" style="background:#7f1d1d;color:#fff">BANCO</button><div id="bancoBox" class="bancoBox" style="display:none"><h4 style="margin:4px 0">Banco de Sequências</h4><input id="buscaBanco" type="text" placeholder="Buscar número ou município..." oninput="renderBanco()"><div id="listaBanco"></div><button onclick="fecharBanco()" style="background:#666;color:#fff">FECHAR BANCO</button></div><div id="todos"></div><h4 style="margin-top:20px">Pedidos atendidos / Histórico de Sequências</h4><input id="buscaHist" type="text" placeholder="Buscar um número ou município..." oninput="histLimite=20;renderHist()"><div id="historico"></div></div>
 <div id="unid" style="display:none"><label>Tipo:</label><select id="tp"></select><label>Qtd:</label><input id="qt" type="number" placeholder="Ex: 30"><button onclick="pedir()" style="background:#2563eb;color:#fff;font-size:18px;padding:16px">SOLICITAR</button><p id="ret" style="font-weight:bold;color:blue;text-align:center"></p><h4>Meus pedidos:</h4><div id="lista"></div></div>
-<button onclick="location.reload()" style="background:#666;color:#fff;margin-top:15px">Sair</button>
-<p style="color:#999;font-size:11px;text-align:center;margin-top:10px">V 2.5.1 - By: Lindinalvo</p>
+<button onclick="document.getElementById('s').value='';document.getElementById('u').value='';location.reload()" style="background:#666;color:#fff;margin-top:15px">Sair</button>
+<p style="color:#999;font-size:11px;text-align:center;margin-top:10px">V 2.5.2 - By: Lindinalvo</p>
 </div>
 <script>
 var audioCtx=null;
@@ -132,6 +132,7 @@ var dbRef=firebase.database().ref('fluxo_v2');
 var db={bloq:true,peds:[],hist:[]};
 var SENHAS={REGIONAL:"Ars2026",AGUAS_LINDAS:"AL202601",CIDADE_OCIDENTAL:"CO202602",CRISTALINA:"CR202605",NOVO_GAMA:"NG202604",SAD:"SA202605",LUZIANIA:"LZ202606",VALPARAISO:"VL202607",HEAL:"HA202608",HRL:"HL202609",SVO:"SV202610"};
 var carregou=false;
+var dadosProntos=false;
 var idsVistos={};
 var liberadosVistos={};
 function dataHoraAtual(){ var d=new Date(); return d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR'); }
@@ -315,7 +316,7 @@ function listaSequencias(){
   var lista=[];
   var hist=db.hist||[];
   for(var q=0;q<hist.length;q++){
-    if(hist[q].numeroDe) lista.push({x:hist[q],origem:'hist',idx:q});
+    lista.push({x:hist[q],origem:'hist',idx:q});
   }
   return lista;
 }
@@ -378,6 +379,7 @@ function procurarNumero(){
 function migrarAprovados(){
   var moveu=false;
   if(!db.hist) db.hist=[];
+  if(!db.peds) db.peds=[];
   for(var i=db.peds.length-1;i>=0;i--){
     if(db.peds[i].q_lib!=null){
       var id=idPedido(db.peds[i],i);
@@ -393,6 +395,7 @@ function migrarAprovados(){
 dbRef.on('value',function(snap){
   var v=snap.val();
   if(v){ db=v; if(!db.peds) db.peds=[]; if(!db.hist) db.hist=[]; }
+  dadosProntos=true;
   migrarAprovados();
   if(window.u){
     if(window.u=="REGIONAL"){
@@ -423,7 +426,7 @@ dbRef.on('value',function(snap){
   }
   carregou=true;
 });
-function salvar(){ dbRef.set(db); }
+function salvar(){ if(!dadosProntos) return; dbRef.set(db); }
 function login(){
   ativarSom();
   var u=document.getElementById('u').value;
@@ -449,8 +452,9 @@ function renderU(){
     var x=f[i];
     var st=x.q_lib!=null?'<span style="color:green"><b>LIBERADO: '+x.q_lib+' '+x.t+'</b></span>':(x.negado?'<span style="color:red"><b>NEGADO pela Regional</b></span>':'<span style="color:orange">Aguardando Regional</span>');
     var info=(x.corrigidoRegional?'<span class="hora" style="color:#2563eb;font-weight:bold">'+x.corrigidoRegional+'</span>':'')+(x.corrigidoMunicipio?'<span class="hora">'+x.corrigidoMunicipio+'</span>':'');
+    var seq=x.numeroDe?'<span class="hora" style="color:#0b4a8a;font-weight:bold">'+x.numeroDe+' à '+(x.numeroAte||'')+(x.numeroDe2?'<br>'+x.numeroDe2+' à '+(x.numeroAte2||''):'')+'</span>':'';
     var btn=x.q_lib==null?((x.negado?'<button onclick="corrigirMeuPedido(\''+idPedido(x,db.peds.indexOf(x))+'\')" style="background:#2563eb;color:#fff">CORRIGIR</button>':'')+'<button onclick="apagarMeuPedido(\''+idPedido(x,db.peds.indexOf(x))+'\')" style="background:#dc2626;color:#fff">APAGAR PEDIDO</button>'):'';
-    h+='<div class="item '+(x.q_lib!=null?'lib':'pend')+'">'+x.u+' SOLICITOU '+x.q+' '+x.t+'<br>'+st+info+'<span class="hora">Solicitado em: '+(x.data||'data não registrada')+'</span>'+(x.data_lib?'<span class="hora">Liberado em: '+x.data_lib+'</span>':'')+btn+'</div>';
+    h+='<div class="item '+(x.q_lib!=null?'lib':'pend')+'">'+x.u+' SOLICITOU '+x.q+' '+x.t+'<br>'+st+seq+info+'<span class="hora">Solicitado em: '+(x.data||'data não registrada')+'</span>'+(x.data_lib?'<span class="hora">Liberado em: '+x.data_lib+'</span>':'')+btn+'</div>';
   }
   lista.innerHTML=h||"Nenhum";
 }
@@ -528,7 +532,7 @@ function renderM(){
       +'<div class="calcLinha"><label>Qtd calculada:</label><input id="calc_'+i+'" type="text" readonly placeholder="0" value="'+(totalCalc>0?totalCalc:'')+'"></div>'
       +'<div class="faixa"><input id="nde_'+i+'" type="text" inputmode="numeric" placeholder="'+formato+'" value="'+(x.numeroDe||'')+'" oninput="digitarNumero('+i+',\''+x.t+'\',\'de\',event)"><span>à</span><input id="nate_'+i+'" type="text" inputmode="numeric" placeholder="'+formato+'" value="'+(x.numeroAte||'')+'" oninput="digitarNumero('+i+',\''+x.t+'\',\'ate\',event)"'+(deOk?'':' disabled')+'></div>'
       +'<div class="faixa"><input id="nde2_'+i+'" type="text" inputmode="numeric" placeholder="'+formato+'" value="'+(x.numeroDe2||'')+'" oninput="digitarNumero('+i+',\''+x.t+'\',\'de2\',event)"'+(ateOk?'':' disabled')+'><span>à</span><input id="nate2_'+i+'" type="text" inputmode="numeric" placeholder="'+formato+'" value="'+(x.numeroAte2||'')+'" oninput="digitarNumero('+i+',\''+x.t+'\',\'ate2\',event)"'+(de2Ok?'':' disabled')+'></div>'
-      +(x.q_lib!=null?'Liberado: '+x.q_lib:'Ainda não')+'<span class="hora">Solicitado em: '+(x.data||'data não registrada')+'</span>'+(x.data_lib?'<span class="hora">Liberado em: '+x.data_lib+'</span>':'')+'<input id="lib_'+i+'" type="number" value="'+(x.q_lib!=null?x.q_lib:(totalCalc>0?totalCalc:x.q))+'" style="width:100%"><button onclick="liberar('+i+')" style="width:49%;background:#16a34a;color:#fff">LIBERAR</button> <button onclick="limparCampos('+i+')" style="width:49%;background:#f59e0b;color:#fff">LIMPAR CAMPOS</button><button onclick="negarPedido('+i+')" style="width:49%;background:#dc2626;color:#fff">NEGAR</button> <button onclick="corrigirRegional('+i+')" style="width:49%;background:#2563eb;color:#fff">CORRIGIR</button></div>';
+      +(x.q_lib!=null?'JA LIBERADO: '+x.q_lib:'Ainda não')+'<span class="hora">Solicitado em: '+(x.data||'data não registrada')+'</span>'+(x.data_lib?'<span class="hora">Liberado em: '+x.data_lib+'</span>':'')+'<input id="lib_'+i+'" type="number" value="'+(x.q_lib!=null?x.q_lib:(totalCalc>0?totalCalc:x.q))+'" style="width:100%"><button onclick="liberar('+i+')" style="width:49%;background:#16a34a;color:#fff">LIBERAR</button> <button onclick="limparCampos('+i+')" style="width:49%;background:#f59e0b;color:#fff">LIMPAR CAMPOS</button><button onclick="negarPedido('+i+')" style="width:49%;background:#dc2626;color:#fff">NEGAR</button> <button onclick="corrigirRegional('+i+')" style="width:49%;background:#2563eb;color:#fff">CORRIGIR</button></div>';
   }
   todos.innerHTML=h||"Nenhuma";
   renderHist();
@@ -557,16 +561,18 @@ function renderHist(){
   for(var j=0;j<mostrar;j++){
     var item=filtrada[j];
     var y=item.x;
-    h+='<div class="histItem"><b>Cadastrado para: '+y.u+' - '+y.t+'</b><br><span class="seq">'+(y.numeroDe||'')+' à '+(y.numeroAte||'')+'</span>'+(y.numeroDe2?'<br><span class="seq">'+y.numeroDe2+' à '+(y.numeroAte2||'')+'</span>':'')+'<br>Liberado: '+(y.q_lib!=null?y.q_lib:y.q)+' '+y.t+'<span class="hora">Solicitado em: '+(y.data||'data não registrada')+'</span>'+(y.data_lib?'<span class="hora">Liberado em: '+y.data_lib+'</span>':'')+'</div>';
+    var seqHtml=y.numeroDe?'<br><span class="seq">'+y.numeroDe+' à '+(y.numeroAte||'')+'</span>'+(y.numeroDe2?'<br><span class="seq">'+y.numeroDe2+' à '+(y.numeroAte2||'')+'</span>':''):'<br><span style="color:#b45309;font-weight:bold">Atendido sem sequência registrada</span>';
+    h+='<div class="histItem"><b>Cadastrado para: '+y.u+' - '+y.t+'</b>'+seqHtml+'<br>Liberado: '+(y.q_lib!=null?y.q_lib:y.q)+' '+y.t+'<span class="hora">Solicitado em: '+(y.data||'data não registrada')+'</span>'+(y.data_lib?'<span class="hora">Liberado em: '+y.data_lib+'</span>':'')+'</div>';
   }
   if(filtrada.length>mostrar){
     h+='<p style="text-align:center;color:#555">Mostrando '+mostrar+' de '+filtrada.length+'</p><button onclick="histLimite+=20;renderHist()" style="background:#0b4a8a;color:#fff">VER MAIS</button>';
   }
-  el.innerHTML=h||"Nenhuma sequência encontrada.";
+  el.innerHTML=h||"Nenhum pedido atendido encontrado.";
 }
 function tog(){ db.bloq=!db.bloq; salvar(); }
 function pedir(){
   ativarSom();
+  if(!dadosProntos){alert("Aguarde carregar.");return;}
   var t=tp.value; var q=qt.value;
   if(!q){alert("Qtd");return;}
   if(window.u=="NOVO_GAMA"&&t=="DNV"&&db.bloq){ret.innerHTML="BLOQUEADO: Só DO";return;}
@@ -596,6 +602,7 @@ function conferirDV(tipo,el,nomeCampo){
 }
 function liberar(i){
   var x=db.peds[i];
+  if(!x) return;
   if(x.negado){ alert("Este pedido está NEGADO. Aguarde o município corrigir."); return; }
   var de=document.getElementById('nde_'+i);
   var ate=document.getElementById('nate_'+i);
@@ -623,9 +630,13 @@ function liberar(i){
   aprovado.q_lib=q;
   aprovado.data_lib=dataHoraAtual();
   if(!db.hist) db.hist=[];
-  db.hist.unshift(aprovado);
+  var id=idPedido(aprovado,i);
+  var jaTem=false;
+  for(var j=0;j<db.hist.length;j++){ if(idPedido(db.hist[j],j)==id) jaTem=true; }
+  if(!jaTem) db.hist.unshift(aprovado);
   db.peds.splice(i,1);
   salvar();
+  renderM();
 }
 function limpar(){
   for(var i=0;i<db.peds.length;i++){
@@ -725,8 +736,6 @@ bb.style.borderRadius='0';
 
 var buscaBaseBanco='';
 document.getElementById('buscaBanco').oninput=function(ev){
- 
-
   var campo=document.getElementById('buscaBanco');
   var apagando=ev && ev.inputType && ev.inputType.indexOf('delete')==0;
   var digitos=campo.value.replace(/\D/g,'');
@@ -761,7 +770,7 @@ document.getElementById('buscaBanco').oninput=function(ev){
   renderBanco();
 };
 </script>
-</body>  
+</body>
 <script>
 var logoCapa=document.querySelector('.logo');
 var figuraAntiga=logoCapa.innerHTML;

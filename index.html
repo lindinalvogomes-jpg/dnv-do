@@ -68,7 +68,7 @@ button{border:0;font-weight:bold;cursor:pointer}
 <div class="icons">👨‍👩‍👧 👁️ ❤️ 👶 ➕</div>
 </div>
 <p style="color:#555;margin-top:15px;font-weight:bold">Clique na figura para entrar</p>
-<p style="color:#777;margin-top:8px;font-size:12px;text-align:center">V 2.5.2 - By: Lindinalvo</p>
+<p style="color:#777;margin-top:8px;font-size:12px;text-align:center">V 2.5.3 - By: Lindinalvo</p>
 </div>
 <div id="l" class="c" style="display:none">
 <div style="width:80px;height:80px;background:#0b4a8a;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 10px"><span style="color:#ff7a00;font-weight:900;font-size:24px">DNV</span><span style="color:#7ec8f0;font-weight:900;font-size:18px">DO</span></div>
@@ -78,14 +78,14 @@ button{border:0;font-weight:bold;cursor:pointer}
 <button onclick="login()" style="background:#16a34a;color:#fff">ENTRAR</button>
 <button onclick="testarSom()" style="background:#2563eb;color:#fff">TESTAR SOM - 1 BIP</button>
 <p id="msg" style="color:red;text-align:center;font-weight:bold"></p>
-<p style="color:#999;font-size:11px;text-align:center;margin-top:10px">V 2.5.2 - By: Lindinalvo</p>
+<p style="color:#999;font-size:11px;text-align:center;margin-top:10px">V 2.5.3 - By: Lindinalvo</p>
 </div>
 <div id="ok" class="c" style="display:none">
 <h3 id="nome" style="text-align:center"></h3>
 <div id="master" style="display:none"><p style="background:#fef3c7;padding:10px;text-align:center">NOVO GAMA DNV: <b id="st"></b> <button onclick="tog()" style="width:auto;padding:5px 10px;background:#f97316;color:#fff">Trocar</button></p><div class="buscaBox"><h4 style="margin:4px 0">Procurar um número</h4><input id="buscaNumero" type="text" inputmode="numeric" placeholder="Digite um número da sequência" oninput="digitarBusca(event)" onkeydown="if(event.key=='Enter')procurarNumero()"><button onclick="procurarNumero()" style="background:#0b4a8a;color:#fff">PROCURAR</button><div id="resultadoNumero"></div></div><button onclick="limpar()" style="background:#f59e0b;color:#fff">LIMPAR TODOS OS CAMPOS</button><button onclick="apagarDoBanco()" style="background:#7f1d1d;color:#fff">BANCO</button><div id="bancoBox" class="bancoBox" style="display:none"><h4 style="margin:4px 0">Banco de Sequências</h4><input id="buscaBanco" type="text" placeholder="Buscar número ou município..." oninput="renderBanco()"><div id="listaBanco"></div><button onclick="fecharBanco()" style="background:#666;color:#fff">FECHAR BANCO</button></div><div id="todos"></div><h4 style="margin-top:20px">Pedidos atendidos / Histórico de Sequências</h4><input id="buscaHist" type="text" placeholder="Buscar um número ou município..." oninput="histLimite=20;renderHist()"><div id="historico"></div></div>
 <div id="unid" style="display:none"><label>Tipo:</label><select id="tp"></select><label>Qtd:</label><input id="qt" type="number" placeholder="Ex: 30"><button onclick="pedir()" style="background:#2563eb;color:#fff;font-size:18px;padding:16px">SOLICITAR</button><p id="ret" style="font-weight:bold;color:blue;text-align:center"></p><h4>Meus pedidos:</h4><div id="lista"></div></div>
 <button onclick="document.getElementById('s').value='';document.getElementById('u').value='';location.reload()" style="background:#666;color:#fff;margin-top:15px">Sair</button>
-<p style="color:#999;font-size:11px;text-align:center;margin-top:10px">V 2.5.2 - By: Lindinalvo</p>
+<p style="color:#999;font-size:11px;text-align:center;margin-top:10px">V 2.5.3 - By: Lindinalvo</p>
 </div>
 <script>
 var audioCtx=null;
@@ -426,7 +426,7 @@ dbRef.on('value',function(snap){
   }
   carregou=true;
 });
-function salvar(){ if(!dadosProntos) return; dbRef.set(db); }
+function salvar(){ if(!dadosProntos) return; dbRef.set(db); firebase.database().ref('fluxo_backup').push({quando:new Date().toISOString(),peds:(db.peds||[]).length,hist:(db.hist||[]).length,dados:db}); }
 function login(){
   ativarSom();
   var u=document.getElementById('u').value;
